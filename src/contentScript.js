@@ -11,24 +11,50 @@
 // For more information on Content Scripts,
 // See https://developer.chrome.com/extensions/content_scripts
 
-// Log `title` of current active web page
-const pageTitle = document.head.getElementsByTagName('title')[0].innerHTML;
-console.log(
-  `Page title is: '${pageTitle}' - evaluated by Chrome extension's 'contentScript.js' file`
-);
+// Function to check if current page is a Maxbo website
+function isMaxboWebsite() {
+  const hostname = window.location.hostname.toLowerCase();
+  return hostname.includes('maxbo') || 
+         hostname.includes('maxbo.no') || 
+         hostname.includes('maxbo.com');
+}
 
-// Communicate with background file by sending a message
-chrome.runtime.sendMessage(
-  {
-    type: 'GREETINGS',
+// Function to notify background script about page status
+function notifyPageStatus() {
+  const isMaxbo = isMaxboWebsite();
+  
+  chrome.runtime.sendMessage({
+    type: 'PAGE_STATUS',
     payload: {
-      message: 'Hello, my name is Con. I am from ContentScript.',
-    },
-  },
-  (response) => {
-    console.log(response.message);
+      isMaxbo: isMaxbo,
+      url: window.location.href,
+      title: document.title
+    }
+  });
+}
+
+// Check page status when script loads
+notifyPageStatus();
+
+// Listen for navigation changes (for SPAs)
+let currentUrl = window.location.href;
+const observer = new MutationObserver(() => {
+  if (window.location.href !== currentUrl) {
+    currentUrl = window.location.href;
+    // Small delay to ensure page is loaded
+    setTimeout(notifyPageStatus, 100);
   }
-);
+});
+
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+// Listen for popstate events (back/forward navigation)
+window.addEventListener('popstate', () => {
+  setTimeout(notifyPageStatus, 100);
+});
 
 // Listen for message
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {

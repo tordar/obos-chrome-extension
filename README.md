@@ -1,19 +1,12 @@
-# <img src="public/icons/icon_48.png" width="45" align="left"> Obos Chrome Extension
+# <img src="public/icons/Vector-aktiv-128.png" width="45" align="left"> OBOS Chrome Extension
 
-My Chrome Extension
+A Chrome extension that provides OBOS member benefits and discount codes for Maxbo customers.
 
 ## Features
 
-- Feature 1
-- Feature 2
-
-## Install
-
-[**Chrome** extension]() <!-- TODO: Add chrome extension link inside parenthesis -->
-
-## Contribution
-
-Suggestions and pull requests are welcomed!.
+- **Auto-Popup**: Automatically opens the extension popup when when visiting websites with member benefits
+- **Member Benefits Display**: Shows promotional content with discount information
+- **Copy-to-Clipboard**: Easy copying of discount codes with a copy button
 
 ---
 
